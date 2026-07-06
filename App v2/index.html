@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logistics Dashboard</title>
+    
+    <!-- Premium Fonts & Icons ထည့်သွင်းခြင်း -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <button class="menu-btn" onclick="toggleLeftSidebar()"><i class="fas fa-bars"></i></button>
+        <div class="logo-block">
+            <span class="logo-text-head">Swift</span><span class="logo-text-tail">Path</span>
+        </div>
+        <div class="status-icon" onclick="toggleRightSidebar()">
+            <i class="fas fa-circle" style="font-size: 10px; margin-right: 5px;"></i> Status
+        </div>
+    </header>
+
+    <div class="app-container">
+        <!-- Left Sidebar -->
+        <aside id="left-sidebar" class="sidebar sidebar-left">
+            <h3>Menu</h3>
+            <ul class="sidebar-menu">
+                <li class="menu-item" onclick="showView('dashboard-view')">
+                  <span class="menu-icon">🏠</span> Dashboard
+                </li>
+                <li class="menu-item" onclick="showView('database-view')">
+                  <span class="menu-icon">🗄️</span> Database
+                </li>
+                <li class="menu-item" onclick="showView('report-view')">
+                  <span class="menu-icon">📊</span> Reports
+                </li>
+            </ul>
+        </aside>
+        
+        <main class="content-area">
+            <!-- Filter အလုပ်လုပ်ရန် class နှင့် data-category များ ထည့်ထားပါသည် -->
+            <div class="card form-card" data-category="department">
+                <i class="fas fa-route card-icon"></i> Route Trips
+            </div>
+            <div class="card form-card" data-category="department">
+                <i class="fas fa-ticket-alt card-icon"></i> Gate Pass
+            </div>
+            <div class="card form-card" data-category="inventory">
+                <i class="fas fa-tools card-icon"></i> Workshop Request
+            </div>
+            <div class="card form-card" data-category="home">
+                <i class="fas fa-truck card-icon"></i> 🚚 Vehicle Status
+            </div>
+            <div class="card form-card" data-category="driver">
+                <i class="fas fa-users card-icon"></i> 👥 Driver Info
+            </div>
+            <div class="card form-card" data-category="home">
+                <i class="fas fa-chart-bar card-icon"></i> 📊 Monthly Report
+            </div>
+        </main>
+
+        <!-- Right Sidebar -->
+        <aside id="right-sidebar" class="sidebar sidebar-right">
+            <h3>Today's Status</h3>
+            <div class="status-box">
+                <p>Cars Active</p>
+                <h2>12</h2>
+            </div>
+        </aside>
+    </div>
+
+    <nav class="bottom-nav">
+        <button onclick="filterCards('home', this)" class="active">
+            <i class="fas fa-home"></i> <span>Home</span>
+        </button>
+        <button onclick="filterCards('department', this)">
+            <i class="fas fa-building"></i> <span>Dept</span>
+        </button>
+        <button onclick="filterCards('driver', this)">
+            <i class="fas fa-truck"></i> <span>Driver</span>
+        </button>
+        <button onclick="filterCards('inventory', this)">
+            <i class="fas fa-box-open"></i> <span>Stock</span>
+        </button>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>
